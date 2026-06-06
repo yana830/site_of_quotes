@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цитатник</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <div class="container">
+        <h1>📚 Цитатник</h1>
+        
+        <!-- Форма для поиска -->
+        <form method="POST" class="search-form">
+            <input type="text" 
+                   name="topic" 
+                   placeholder="Введите тему (например, love, life)..." 
+                   value="{{ search_topic }}">
+            <button type="submit">Найти цитаты</button>
+        </form>
+
+        <hr>
+
+        <!-- Блок для вывода цитат -->
+        <div class="quotes-grid">
+            {% for quote in quotes %}
+                <div class="quote-card">
+                    <blockquote class="quote-text">{{ quote.Quote }}</blockquote>
+                    <p class="quote-author">— {{ quote.Author }}</p>
+                </div>
+            {% else %}
+                <p>Загрузка...</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</html>
